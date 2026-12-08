@@ -1,11 +1,11 @@
 #include <iostream>
 #include <limits>
 using namespace std;
-struct date
+struct Date
 {
-    short year;
-    short month;
-    short day;
+    short Year;
+    short Month;
+    short Day;
 };
 short readNumber(const short from, const short to)
 {
@@ -33,35 +33,59 @@ bool isLeapYear(const short year)
 {
     return (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0));
 }
-short countDaysInMonth(const bool leapYear, const short month)
+short countDaysInMonth(const short month, const bool leapYear)
 {
     if (month == 2 || month == 4 || month == 6 || month == 9 || month == 11)
         return month == 2 ? (leapYear ? 29 : 28) : 30;
     return 31;
+}
+short daysInYear(const short year)
+{
+    return isLeapYear(year) ? 366 : 365;
 }
 short DayOrderInYear(const bool leapYear, const short dayNum, const short month)
 {
     short totalDays = 0;
     for (short i = 1; i < month; i++)
     {
-        totalDays += countDaysInMonth(leapYear, i);
+        totalDays += countDaysInMonth(i, leapYear);
     }
     return totalDays + dayNum;
 }
-date countMonthsAndDaysFromDayOrder(short dayOrder, const bool leapYear)
+Date countMonthsAndDaysFromDaysNumAndYear(int daysNum, short year)
 {
-    date creatDate;
-    short daysInMonth = 0, i = 1;
-    for (; i <= 12; i++)
+    Date creatDate;
+    if (daysNum <= 0)
     {
-        daysInMonth = countDaysInMonth(leapYear, i);
-        if (daysInMonth < dayOrder && i < 12)
-            dayOrder -= daysInMonth;
-        else
-            break;
+        creatDate.Year = year;
+        creatDate.Month = 1;
+        creatDate.Day = 1;
+        return creatDate;
     }
-    creatDate.month = i;
-    creatDate.day = dayOrder;
+    short daysInMonth = 0, i = 1;
+    while (daysNum > 0)
+    {
+        short dayNumInYear = daysInYear(year);
+        if (daysNum > dayNumInYear)
+        {
+            year++;
+            daysNum -= dayNumInYear;
+        }
+        else
+        {
+            daysInMonth = countDaysInMonth(i, isLeapYear(year));
+            if (daysInMonth < daysNum)
+            {
+                daysNum -= daysInMonth;
+                i++;
+            }
+            else
+                break;
+        }
+    }
+    creatDate.Month = i;
+    creatDate.Day = daysNum;
+    creatDate.Year = year;
     return creatDate;
 }
 int main()
@@ -71,14 +95,13 @@ int main()
     bool leapYear = isLeapYear(year);
     cout << "\nEnter Month To Check : ";
     short month = readNumber(1, 12);
-    short daysInMonth = countDaysInMonth(leapYear, month);
+    short daysInMonth = countDaysInMonth(month, leapYear);
     cout << "\nEnter Day To Check   : ";
     short dayNum = readNumber(1, daysInMonth);
     short dayOrder = DayOrderInYear(leapYear, dayNum, month);
-    date creatDate = countMonthsAndDaysFromDayOrder(dayOrder, leapYear);
-    creatDate.year = year;
+    Date creatDate = countMonthsAndDaysFromDaysNumAndYear(dayOrder, year);
     cout << "\nNumber Of Days From Begining Of Year = " << dayOrder
-         << "\n\nDate For [" << dayOrder << "] Is : "
-         << creatDate.year << "(y)/ " << creatDate.month << "(m)/ " << creatDate.day << "(d)\n";
+         << "\n\nDate For [" << dayOrder << "] IN " << year << " Is : "
+         << creatDate.Year << "(y)/ " << creatDate.Month << "(m)/ " << creatDate.Day << "(d)\n";
     return 0;
 }

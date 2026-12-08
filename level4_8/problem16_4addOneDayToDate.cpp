@@ -41,7 +41,6 @@ short countDaysInMonth(const short year, const short month)
 }
 Date addOneDayToDate(Date newDate)
 {
-    bool leapYear = isLeapYear(newDate.year);
     short daysInMonth = countDaysInMonth(newDate.year, newDate.month);
     if (newDate.day < daysInMonth)
         newDate.day++;

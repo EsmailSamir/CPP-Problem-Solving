@@ -53,7 +53,7 @@ void printDaysNumInMonth(short currentDayOrder, const short daysInMonth)
         {
             cout << day << '\t';
             if (i % 7 == 0 && day < daysInMonth)
-                cout << '\n';
+                cout << "\n\n";
             currentDayOrder++;
             day++;
         }

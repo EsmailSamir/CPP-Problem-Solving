@@ -11,7 +11,7 @@ short readNumber(const short from, const short to)
     while (cin.fail() || cin.peek() != '\n' || number < from || to < number)
     {
         cin.clear();
-        cin.ignore(std::numeric_limits<std::streamsize>::max(),L'\n');
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), L'\n');
         cout << "\nEnter A Positive Numeric Value["
              << from << ", " << to << "]:\n"
              << "Enter Number: ";
@@ -81,11 +81,11 @@ bool getMore()
     return false;
 }
 
-string readName()
+string readString()
 {
     string name;
     cout << "Enter Name: ";
-    getline(cin, name);
+    getline(cin >> ws, name);
     return name;
 }
 
@@ -150,7 +150,6 @@ short countNumInMatrix(const short matrix[][3], const short rows,
     }
     return count;
 }
-
 
 bool isVowel(const wchar_t letter)
 {
